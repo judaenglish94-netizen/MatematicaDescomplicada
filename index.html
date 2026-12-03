@@ -63,6 +63,14 @@
             flex-direction: column;
         }
 
+        /* Quando o Batalha Naval estiver aberto, expande para aproveitar a tela toda */
+        .app-container.game-mode {
+            max-width: 100%;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
         /* =========================================================
            CABEÇALHO DO MENU PRINCIPAL
            ========================================================= */
@@ -229,6 +237,7 @@
         .icon-mul { background: rgba(59, 130, 246, 0.18); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); }
         .icon-div { background: rgba(168, 85, 247, 0.18); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.35); }
         .icon-prob { background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.35); }
+        .icon-naval { background: rgba(14, 165, 233, 0.22); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); }
 
         .module-info {
             flex: 1;
@@ -255,6 +264,71 @@
             padding: 5px 10px;
             border-radius: 10px;
             white-space: nowrap;
+        }
+
+        /* =========================================================
+           TELA DO JOGO: BATALHA NAVAL DE MATEMÁTICA
+           ========================================================= */
+        #battleship-screen {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100vh;
+            background-color: #020617;
+        }
+
+        .game-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 14px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-bottom: 1px solid #334155;
+            flex-shrink: 0;
+            z-index: 20;
+        }
+
+        .btn-game-nav {
+            background-color: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn-game-nav:hover {
+            background-color: #334155;
+        }
+
+        .btn-game-nav:active {
+            transform: scale(0.96);
+        }
+
+        .btn-game-nav.primary {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: rgba(16, 185, 129, 0.45);
+            color: #34d399;
+        }
+
+        .btn-game-nav.naval {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #38bdf8;
+        }
+
+        .game-iframe {
+            flex: 1;
+            width: 100%;
+            border: none;
+            background-color: #0ea5e9;
         }
 
         /* =========================================================
@@ -1277,7 +1351,7 @@
     </style>
 </head>
 <body>
-    <div class="app-container">
+    <div id="app-container" class="app-container">
         <!-- =====================================================
              TELA 1: MENU PRINCIPAL (CORTINAS: AULAS E ATIVIDADES)
              ===================================================== -->
@@ -1349,7 +1423,7 @@
                     <div class="curtain-icon">📚</div>
                     <div>
                         <div class="curtain-title">Atividades</div>
-                        <div class="curtain-sub">Toque para abrir os 6 módulos de treino</div>
+                        <div class="curtain-sub">Toque para abrir os 7 módulos de treino</div>
                     </div>
                 </div>
                 <span class="curtain-arrow" id="curtain-arrow">▼</span>
@@ -1409,6 +1483,15 @@
                     </div>
                     <div class="module-level" id="lvl-problemas">Nível 1</div>
                 </button>
+
+                <button class="module-card" onclick="openBattleshipGame()">
+                    <div class="module-icon icon-naval">🚢</div>
+                    <div class="module-info">
+                        <div class="module-title">7. Batalha Naval Matemática</div>
+                        <div class="module-desc">Jogo competitivo de tabuleiro para 2 jogadores</div>
+                    </div>
+                    <div class="module-level" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8;">Jogo</div>
+                </button>
             </main>
 
             <!-- Botões de Instalação PWA (Android e iOS) -->
@@ -1423,6 +1506,21 @@
                     </button>
                 </div>
             </section>
+        </div>
+
+        <!-- =====================================================
+             TELA DO JOGO: BATALHA NAVAL MATEMÁTICA
+             ===================================================== -->
+        <div id="battleship-screen" class="hidden">
+            <div class="game-top-bar">
+                <button class="btn-game-nav primary" onclick="goToMenu()">
+                    ← Início (Matemática Descomplicada)
+                </button>
+                <button class="btn-game-nav naval" onclick="resetBattleshipGame()">
+                    ↺ Menu da Batalha Naval
+                </button>
+            </div>
+            <iframe id="battleship-iframe" class="game-iframe" title="Batalha Naval Matemática"></iframe>
         </div>
 
         <!-- =====================================================
@@ -1469,7 +1567,7 @@
 
         <!-- =====================================================
              MODAL DE INSTRUÇÕES DE INSTALAÇÃO (ANDROID / IOS)
-             ===================================================== -->
+             ========================================================= -->
         <div id="install-modal" class="modal-overlay hidden" onclick="closeInstallModal(event)">
             <div class="modal-card" onclick="event.stopPropagation()">
                 <div class="modal-header">
@@ -1614,6 +1712,34 @@
 
     <script>
         /* =========================================================
+           CONTROLE DO JOGO BATALHA NAVAL DE MATEMÁTICA
+           ========================================================= */
+        // Caminho do arquivo do jogo no mesmo repositório (ou link direto do GitHub Pages)
+        const BATTLESHIP_URL = 'batalha-naval.html';
+
+        function openBattleshipGame() {
+            stopKumonTimer();
+            document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('lessons-screen').classList.add('hidden');
+            document.getElementById('kumon-setup-screen').classList.add('hidden');
+            document.getElementById('exercise-screen').classList.add('hidden');
+            document.getElementById('kumon-summary-screen').classList.add('hidden');
+
+            document.getElementById('app-container').classList.add('game-mode');
+            document.getElementById('battleship-screen').classList.remove('hidden');
+
+            const iframe = document.getElementById('battleship-iframe');
+            if (!iframe.src) {
+                iframe.src = BATTLESHIP_URL;
+            }
+        }
+
+        function resetBattleshipGame() {
+            const iframe = document.getElementById('battleship-iframe');
+            iframe.src = BATTLESHIP_URL + '?reset=' + Date.now();
+        }
+
+        /* =========================================================
            CONTROLE DO MODAL DE AMPLIAÇÃO (ACESSIBILIDADE)
            ========================================================= */
         function openZoomModal(htmlContent, buttonLabel = '✕ Voltar') {
@@ -1731,7 +1857,7 @@
 
         let appState = {
             stars: 0,
-            notebookMode: true, // true = Modo Caderno (direita -> esquerda com caixinhas), false = Modo Livre
+            notebookMode: true,
             levels: {
                 numeros: 1,
                 adicao: 1,
@@ -2042,7 +2168,9 @@
            ========================================================= */
         function openLessons(topic = 'adicao') {
             stopKumonTimer();
+            document.getElementById('app-container').classList.remove('game-mode');
             document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('battleship-screen').classList.add('hidden');
             document.getElementById('kumon-setup-screen').classList.add('hidden');
             document.getElementById('exercise-screen').classList.add('hidden');
             document.getElementById('kumon-summary-screen').classList.add('hidden');
@@ -2422,7 +2550,9 @@
             initInteirosDeck();
             initFormasDeck();
 
+            document.getElementById('app-container').classList.remove('game-mode');
             document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('battleship-screen').classList.add('hidden');
             document.getElementById('lessons-screen').classList.add('hidden');
             document.getElementById('kumon-setup-screen').classList.add('hidden');
             document.getElementById('kumon-summary-screen').classList.add('hidden');
@@ -2458,6 +2588,8 @@
 
         function goToMenu() {
             stopKumonTimer();
+            document.getElementById('app-container').classList.remove('game-mode');
+            document.getElementById('battleship-screen').classList.add('hidden');
             document.getElementById('exercise-screen').classList.add('hidden');
             document.getElementById('lessons-screen').classList.add('hidden');
             document.getElementById('kumon-setup-screen').classList.add('hidden');
@@ -2498,7 +2630,9 @@
                 lvlGrid.appendChild(btn);
             }
 
+            document.getElementById('app-container').classList.remove('game-mode');
             document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('battleship-screen').classList.add('hidden');
             document.getElementById('lessons-screen').classList.add('hidden');
             document.getElementById('kumon-summary-screen').classList.add('hidden');
             document.getElementById('exercise-screen').classList.add('hidden');
@@ -2590,7 +2724,6 @@
             appState.notebookMode = !appState.notebookMode;
             saveState();
 
-            // Reinicia os campos da questão atual no novo modo escolhido
             session.userInput = '';
             const numSlots = String(session.correctAnswer).length;
             session.slotDigits = Array(numSlots).fill('');
