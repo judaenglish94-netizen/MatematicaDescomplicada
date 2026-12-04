@@ -4,9 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#020617">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-title" content="Matemática Descomplicada">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23020617'/%3E%3Cpath d='M66 34 C68 20, 80 14, 90 16 C88 28, 78 35, 66 34 Z' fill='%2322c55e'/%3E%3Cpath d='M64 36 C64 26, 61 20, 56 16' stroke='%23fbbf24' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M64 38 C43 38, 28 54, 28 76 C28 97, 43 110, 56 110 C60 110, 62 108, 64 108 C66 108, 68 110, 72 110 C85 110, 100 97, 100 76 C100 54, 85 38, 64 38 Z' fill='%23ef4444'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23020617'/%3E%3Cpath d='M66 34 C68 20, 80 14, 90 16 C88 28, 78 35, 66 34 Z' fill='%2322c55e'/%3E%3Cpath d='M64 36 C64 26, 61 20, 56 16' stroke='%23fbbf24' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M64 38 C43 38, 28 54, 28 76 C28 97, 43 110, 56 110 C60 110, 62 108, 64 108 C66 108, 68 110, 72 110 C85 110, 100 97, 100 76 C100 54, 85 38, 64 38 Z' fill='%23ef4444'/%3E%3C/svg%3E">
     <title>Matemática Descomplicada</title>
     <style>
         :root {
@@ -256,9 +260,6 @@
             white-space: nowrap;
         }
 
-        /* =========================================================
-           CONTAINER EXTERNO DA BATALHA NAVAL (VIA IFRAME)
-           ========================================================= */
         #battleship-screen {
             display: flex;
             flex-direction: column;
@@ -323,9 +324,6 @@
             background-color: #bfe8ff;
         }
 
-        /* =========================================================
-           AULAS, ZOOM, PWA E EXERCÍCIOS
-           ========================================================= */
         .lesson-tabs {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -1714,7 +1712,7 @@
         }
 
         /* =========================================================
-           INSTALAÇÃO PWA (ANDROID E IOS)
+           INSTALAÇÃO PWA (ANDROID E IOS) + SERVICE WORKER
            ========================================================= */
         let deferredPrompt = null;
 
@@ -1786,6 +1784,12 @@
         function closeInstallModal(e) {
             if (e && e.target !== e.currentTarget) return;
             document.getElementById('install-modal').classList.add('hidden');
+        }
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
         }
 
         /* =========================================================
@@ -3158,12 +3162,6 @@
                     primaryBtn.onclick = () => startKumonBlock();
                 }
             }
-        }
-
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
-            });
         }
 
         window.onload = loadState;
