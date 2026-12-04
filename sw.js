@@ -1,11 +1,10 @@
-const CACHE_NAME = 'mat-descomplicada-v1';
+const CACHE_NAME = 'mat-descomplicada-v3';
 const ASSETS = [
   './',
   './index.html',
   './batalha-naval.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './logo.png'
 ];
 
 self.addEventListener('install', (event) => {
