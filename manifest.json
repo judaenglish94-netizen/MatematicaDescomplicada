@@ -1,6 +1,6 @@
 {
   "name": "Matemática Descomplicada",
-  "short_name": "Matemática",
+  "short_name": "MatLab",
   "description": "Plataforma interativa de matemática, atividades e jogos educativos.",
   "start_url": "./",
   "scope": "./",
