@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mat-descomplicada-v3';
+const CACHE_NAME = 'mat-descomplicada-v4';
 const ASSETS = [
   './',
   './index.html',
