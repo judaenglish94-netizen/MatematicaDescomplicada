@@ -43,6 +43,12 @@
             display: none !important;
         }
 
+        .screen-flex {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
         .app-container {
             width: 100%;
             max-width: 540px;
@@ -54,6 +60,7 @@
 
         .app-container.game-mode {
             max-width: 100%;
+            width: 100%;
             padding: 0;
             height: 100vh;
             min-height: 100vh;
@@ -1474,7 +1481,7 @@
         </div>
 
         <!-- TELA DE AULAS INTERATIVAS -->
-        <div id="lessons-screen" class="hidden" style="display: flex; flex-direction: column; flex: 1;">
+        <div id="lessons-screen" class="hidden screen-flex">
             <div class="exercise-header">
                 <button type="button" class="btn-back" onclick="goToMenu()">← Voltar ao Menu Principal</button>
                 <span class="pill-badge" style="color: #34d399; border-color: rgba(16, 185, 129, 0.4);">Aulas Básicas</span>
@@ -1561,7 +1568,7 @@
         </div>
 
         <!-- TELA 2: ÁREA DE EXERCÍCIOS -->
-        <div id="exercise-screen" class="hidden" style="display: flex; flex-direction: column; flex: 1;">
+        <div id="exercise-screen" class="hidden screen-flex">
             <div class="exercise-header">
                 <button type="button" class="btn-back" onclick="exitExerciseToMenu()">← Voltar ao Menu</button>
                 <div class="exercise-meta">
@@ -1662,15 +1669,12 @@
             document.getElementById('battleship-screen').classList.remove('hidden');
 
             const frame = document.getElementById('naval-frame');
-            const currentSrc = frame.getAttribute('src') || '';
-            if (!currentSrc.includes('batalha-naval.html')) {
-                frame.setAttribute('src', NAVAL_GAME_URL);
-            }
+            frame.setAttribute('src', NAVAL_GAME_URL);
         }
 
         function reloadBattleshipFrame() {
             const frame = document.getElementById('naval-frame');
-            frame.setAttribute('src', NAVAL_GAME_URL);
+            frame.setAttribute('src', `${NAVAL_GAME_URL}?t=${Date.now()}`);
         }
 
         /* =========================================================
@@ -1687,7 +1691,7 @@
         }
 
         function closeZoomModal(event) {
-            if (event.target.id === 'zoom-modal') {
+            if (event && event.target && event.target.id === 'zoom-modal') {
                 forceCloseZoomModal();
             }
         }
@@ -2293,10 +2297,10 @@
                 const probLvl = [];
 
                 for (let i = 0; i < 20; i++) {
-                    let aMin = lvl === 1 ? 1 : (lvl <= 3 ? 5 : (lvl <= 5 ? 15 : (lvl <= 7 ? 100 : 500)));
-                    let aMax = lvl === 1 ? 9 : (lvl === 2 ? 20 : (lvl === 3 ? 50 : (lvl === 4 ? 99 : (lvl === 5 ? 250 : (lvl === 6 ? 500 : (lvl === 7 ? 999 : (lvl === 8 ? 2500 : (lvl === 9 ? 4999 : 9999))))))));
-                    let a = randInt(aMin, aMax);
-                    let b = randInt(aMin, aMax);
+                    const aMin = lvl === 1 ? 1 : (lvl <= 3 ? 5 : (lvl <= 5 ? 15 : (lvl <= 7 ? 100 : 500)));
+                    const aMax = lvl === 1 ? 9 : (lvl === 2 ? 20 : (lvl === 3 ? 50 : (lvl === 4 ? 99 : (lvl === 5 ? 250 : (lvl === 6 ? 500 : (lvl === 7 ? 999 : (lvl === 8 ? 2500 : (lvl === 9 ? 4999 : 9999))))))));
+                    const a = randInt(aMin, aMax);
+                    const b = randInt(aMin, aMax);
                     addLvl.push({ a, b, ans: a + b });
 
                     let sa = randInt(aMin, aMax);
@@ -2304,20 +2308,20 @@
                     if (sb > sa) [sa, sb] = [sb, sa];
                     subLvl.push({ a: sa, b: sb, ans: sa - sb });
 
-                    let m1Min = lvl <= 2 ? 2 : (lvl <= 5 ? 4 : (lvl <= 8 ? 10 : 15));
-                    let m1Max = lvl === 1 ? 5 : (lvl === 2 ? 9 : (lvl <= 4 ? 15 : (lvl <= 6 ? 30 : (lvl <= 8 ? 60 : 99))));
-                    let m2Min = lvl <= 3 ? 2 : (lvl <= 6 ? 3 : 5);
-                    let m2Max = lvl === 1 ? 5 : (lvl <= 3 ? 9 : (lvl <= 6 ? 12 : (lvl <= 8 ? 20 : 35)));
-                    let ma = randInt(m1Min, m1Max);
-                    let mb = randInt(m2Min, m2Max);
+                    const m1Min = lvl <= 2 ? 2 : (lvl <= 5 ? 4 : (lvl <= 8 ? 10 : 15));
+                    const m1Max = lvl === 1 ? 5 : (lvl === 2 ? 9 : (lvl <= 4 ? 15 : (lvl <= 6 ? 30 : (lvl <= 8 ? 60 : 99))));
+                    const m2Min = lvl <= 3 ? 2 : (lvl <= 6 ? 3 : 5);
+                    const m2Max = lvl === 1 ? 5 : (lvl === 2 ? 9 : (lvl <= 6 ? 12 : (lvl <= 8 ? 20 : 35)));
+                    const ma = randInt(m1Min, m1Max);
+                    const mb = randInt(m2Min, m2Max);
                     mulLvl.push({ a: ma, b: mb, ans: ma * mb });
 
-                    let dMin = lvl <= 2 ? 2 : (lvl <= 5 ? 3 : 4);
-                    let dMax = lvl === 1 ? 4 : (lvl === 2 ? 6 : (lvl <= 4 ? 9 : (lvl <= 7 ? 12 : 15)));
-                    let qMin = lvl === 1 ? 2 : (lvl <= 3 ? 4 : (lvl <= 6 ? 8 : 12));
-                    let qMax = lvl === 1 ? 8 : (lvl === 2 ? 12 : (lvl <= 4 ? 20 : (lvl <= 7 ? 35 : 60)));
-                    let divisor = randInt(dMin, dMax);
-                    let quotient = randInt(qMin, qMax);
+                    const dMin = lvl <= 2 ? 2 : (lvl <= 5 ? 3 : 4);
+                    const dMax = lvl === 1 ? 4 : (lvl === 2 ? 6 : (lvl <= 4 ? 9 : (lvl <= 7 ? 12 : 15)));
+                    const qMin = lvl === 1 ? 2 : (lvl <= 3 ? 4 : (lvl <= 6 ? 8 : 12));
+                    const qMax = lvl === 1 ? 8 : (lvl === 2 ? 12 : (lvl <= 4 ? 20 : (lvl <= 7 ? 35 : 60)));
+                    const divisor = randInt(dMin, dMax);
+                    const quotient = randInt(qMin, qMax);
                     divLvl.push({ dividend: divisor * quotient, divisor, ans: quotient });
 
                     const nome = nomes[randInt(0, nomes.length - 1)];
@@ -2780,7 +2784,7 @@
             const st = session.stage;
 
             if (st === 1) {
-                let num = lvl === 1 ? randInt(1, 29) : (lvl === 2 ? randInt(10, 99) : randInt(100, 299));
+                const num = lvl === 1 ? randInt(1, 29) : (lvl === 2 ? randInt(10, 99) : randInt(100, 299));
                 session.correctAnswer = num;
 
                 const c = Math.floor(num / 100);
