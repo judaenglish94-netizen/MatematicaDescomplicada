@@ -1089,7 +1089,6 @@
         Resolva para marcar +10 pontos
       </div>
 
-      <!-- Contador dinâmico por nível (10s / 15s / 20s) -->
       <div class="challenge-timer-wrap">
         <div id="challenge-timer-text" class="challenge-timer-header">
           ⏱️ Tempo para resolver: <span id="challenge-seconds">10</span>s
@@ -1099,7 +1098,6 @@
         </div>
       </div>
 
-      <!-- Notificação ao estourar o tempo -->
       <div id="challenge-timeup-alert" class="timeup-alert hidden">
         ⏰ Tempo esgotado! Marque abaixo se a resposta foi correta ou incorreta.
       </div>
@@ -1170,15 +1168,8 @@
   </div>
 
 <script>
-/* ==========================================================================
-   BANCO DE 240 QUESTÕES DE MATEMÁTICA (80 POR NÍVEL)
-   - Básico: As 4 operações (números acessíveis) e problemas básicos
-   - Intermediário: Multiplicação e divisão + problemas intermediários
-   - Avançado: Problemas desafiadores com números maiores + raciocínio lógico
-   ========================================================================== */
 const QUESTION_BANK = {
   basic: [
-    // As 4 Operações - Números Acessíveis (55 questões)
     { type: "Adição", q: "Quanto é 25 + 15?", a: "40" },
     { type: "Adição", q: "Quanto é 38 + 12?", a: "50" },
     { type: "Adição", q: "Quanto é 44 + 26?", a: "70" },
@@ -1193,7 +1184,6 @@ const QUESTION_BANK = {
     { type: "Adição", q: "Quanto é 29 + 34?", a: "63" },
     { type: "Adição", q: "Quanto é 75 + 50?", a: "125" },
     { type: "Adição", q: "Quanto é 90 + 35?", a: "125" },
-
     { type: "Subtração", q: "Quanto é 50 - 18?", a: "32" },
     { type: "Subtração", q: "Quanto é 75 - 25?", a: "50" },
     { type: "Subtração", q: "Quanto é 90 - 34?", a: "56" },
@@ -1208,7 +1198,6 @@ const QUESTION_BANK = {
     { type: "Subtração", q: "Quanto é 110 - 35?", a: "75" },
     { type: "Subtração", q: "Quanto é 54 - 26?", a: "28" },
     { type: "Subtração", q: "Quanto é 150 - 75?", a: "75" },
-
     { type: "Multiplicação", q: "Quanto é 6 × 7?", a: "42" },
     { type: "Multiplicação", q: "Quanto é 8 × 7?", a: "56" },
     { type: "Multiplicação", q: "Quanto é 9 × 6?", a: "54" },
@@ -1223,7 +1212,6 @@ const QUESTION_BANK = {
     { type: "Multiplicação", q: "Quanto é 20 × 6?", a: "120" },
     { type: "Multiplicação", q: "Quanto é 13 × 3?", a: "39" },
     { type: "Multiplicação", q: "Quanto é 16 × 2?", a: "32" },
-
     { type: "Divisão", q: "Quanto é 36 ÷ 6?", a: "6" },
     { type: "Divisão", q: "Quanto é 45 ÷ 5?", a: "9" },
     { type: "Divisão", q: "Quanto é 56 ÷ 8?", a: "7" },
@@ -1237,8 +1225,6 @@ const QUESTION_BANK = {
     { type: "Divisão", q: "Quanto é 100 ÷ 4?", a: "25" },
     { type: "Divisão", q: "Quanto é 75 ÷ 3?", a: "25" },
     { type: "Divisão", q: "Quanto é 64 ÷ 8?", a: "8" },
-
-    // Problemas Básicos (25 questões)
     { type: "Problema Básico", q: "João tinha 24 figurinhas e ganhou mais 16. Com quantas figurinhas ele ficou?", a: "40 figurinhas" },
     { type: "Problema Básico", q: "Em uma cesta havia 50 laranjas. Foram usadas 18 para fazer suco. Quantas sobraram?", a: "32 laranjas" },
     { type: "Problema Básico", q: "Uma caixa tem 8 lápis de cor. Quantos lápis há em 5 caixas iguais?", a: "40 lápis" },
@@ -1267,7 +1253,6 @@ const QUESTION_BANK = {
   ],
 
   intermediate: [
-    // Multiplicação e Divisão Intermediárias (50 questões)
     { type: "Multiplicação", q: "Quanto é 16 × 6?", a: "96" },
     { type: "Multiplicação", q: "Quanto é 18 × 7?", a: "126" },
     { type: "Multiplicação", q: "Quanto é 24 × 5?", a: "120" },
@@ -1293,7 +1278,6 @@ const QUESTION_BANK = {
     { type: "Multiplicação", q: "Quanto é 28 × 7?", a: "196" },
     { type: "Multiplicação", q: "Quanto é 34 × 8?", a: "272" },
     { type: "Multiplicação", q: "Quanto é 50 × 14?", a: "700" },
-
     { type: "Divisão", q: "Quanto é 144 ÷ 6?", a: "24" },
     { type: "Divisão", q: "Quanto é 168 ÷ 7?", a: "24" },
     { type: "Divisão", q: "Quanto é 192 ÷ 8?", a: "24" },
@@ -1319,8 +1303,6 @@ const QUESTION_BANK = {
     { type: "Divisão", q: "Quanto é 256 ÷ 16?", a: "16" },
     { type: "Divisão", q: "Quanto é 324 ÷ 18?", a: "18" },
     { type: "Divisão", q: "Quanto é 400 ÷ 16?", a: "25" },
-
-    // Problemas Intermediários - Foco em Multiplicação e Divisão (30 questões)
     { type: "Problema Intermediário", q: "Uma escola comprou 14 caixas com 25 canetas em cada uma. Quantas canetas foram compradas ao todo?", a: "350 canetas" },
     { type: "Problema Intermediário", q: "Um auditório tem 336 cadeiras organizadas em 12 fileiras iguais. Quantas cadeiras há em cada fileira?", a: "28 cadeiras" },
     { type: "Problema Intermediário", q: "Um pacote com 8 garrafas de água custa R$ 24. Quanto custarão 15 garrafas iguais?", a: "R$ 45 (cada garrafa custa R$ 3)" },
@@ -1354,7 +1336,6 @@ const QUESTION_BANK = {
   ],
 
   advanced: [
-    // Problemas Desafiadores com Números Maiores (45 questões)
     { type: "Problema Desafiador", q: "Uma fábrica produziu 2.450 peças na segunda-feira e 3.180 na terça. Se 430 peças apresentaram defeito e foram descartadas, quantas peças boas restaram?", a: "5.200 peças boas (5.630 - 430)" },
     { type: "Problema Desafiador", q: "Um estádio recebeu 14.500 torcedores no sábado e 18.750 no domingo. Se cada ingresso custou R$ 20, quanto foi arrecadado nos dois dias juntos?", a: "R$ 665.000 (33.250 × 20)" },
     { type: "Problema Desafiador", q: "Uma distribuidora tem 4.320 garrafas de suco para embalar em caixas com 24 garrafas cada. Quantas caixas serão necessárias?", a: "180 caixas" },
@@ -1400,8 +1381,6 @@ const QUESTION_BANK = {
     { type: "Problema Desafiador", q: "Um atacadista comprou 2.400 kg de feijão por R$ 6 o quilo e empacotou em sacos de 2 kg, vendendo cada saco a R$ 15. Qual foi seu lucro total?", a: "R$ 3.600 (custo R$ 14.400; venda 1.200 sacos × 15 = R$ 18.000)" },
     { type: "Problema Desafiador", q: "Uma corrida teve 3.600 inscritos. Apenas 3.150 completaram a prova e ganharam medalhas que custaram R$ 14 cada. Quanto foi gasto com as medalhas entregues?", a: "R$ 44.100" },
     { type: "Problema Desafiador", q: "Um depósito guarda 15.600 garrafas em 65 pilhas iguais. Se cada pilha tem 12 caixas, quantas garrafas há em cada caixa?", a: "20 garrafas (240 por pilha ÷ 12)" },
-
-    // Raciocínio Lógico de Matemática (35 questões)
     { type: "Raciocínio Lógico", q: "Descubra o próximo número da sequência: 2, 6, 12, 20, 30, ...?", a: "42 (soma +4, +6, +8, +10, +12)" },
     { type: "Raciocínio Lógico", q: "Descubra o próximo número da sequência: 1, 1, 2, 3, 5, 8, 13, ...?", a: "21 (cada termo é a soma dos dois anteriores)" },
     { type: "Raciocínio Lógico", q: "Um tijolo pesa 1 kg mais meio tijolo. Quanto pesa um tijolo inteiro?", a: "2 kg" },
@@ -1440,18 +1419,12 @@ const QUESTION_BANK = {
   ]
 };
 
-/* ==========================================================================
-   TEMPO POR NÍVEL DE DIFICULDADE (10s BÁSICO, 15s INTERMEDIÁRIO, 20s AVANÇADO)
-   ========================================================================== */
 const LEVEL_CHALLENGE_SECONDS = {
   basic: 10,
   intermediate: 15,
   advanced: 20
 };
 
-/* ==========================================================================
-   CORES DISPONÍVEIS PARA OS BARCOS E SVG DO MODELO ÚNICO
-   ========================================================================== */
 const BOAT_COLORS = [
   { id: 'red',    name: 'Vermelho', hull: '#dc2626', sail: '#fef2f2', trim: '#991b1b' },
   { id: 'blue',   name: 'Azul Royal', hull: '#2563eb', sail: '#eff6ff', trim: '#1e40af' },
@@ -1474,9 +1447,6 @@ function getBoatSVG(colorObj, size = 38) {
   `;
 }
 
-/* ==========================================================================
-   ALERTA SONORO SUAVE (WEB AUDIO API)
-   ========================================================================== */
 function playTimeUpSound() {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1499,24 +1469,20 @@ function playTimeUpSound() {
   } catch (e) {}
 }
 
-/* ==========================================================================
-   ESTADO GLOBAL DO JOGO (LOCAL + ONLINE PEERJS)
-   ========================================================================== */
 const COLS = ['A', 'B', 'C', 'D', 'E'];
 const ROWS = [1, 2, 3, 4];
 const PEER_PREFIX = 'math-naval-battle-v1-';
 
 const state = {
-  gameMode: 'local', // 'local' ou 'online'
+  gameMode: 'local',
   isHost: true,
-  myPlayerNum: 1,    // 1 ou 2 no modo online
+  myPlayerNum: 1,
   myOnlineColorId: 'red',
   roomCode: '',
   peer: null,
   conn: null,
   p1ShipReady: false,
   p2ShipReady: false,
-
   p1: { name: 'Equipe Pitágoras', colorId: 'red', shipCoord: null, score: 0, hits: 0 },
   p2: { name: 'Equipe Arquimedes', colorId: 'blue', shipCoord: null, score: 0, hits: 0 },
   level: 'basic',
@@ -1536,9 +1502,6 @@ const state = {
   gameOver: false
 };
 
-/* ==========================================================================
-   INICIALIZAÇÃO DA TELA DE CONFIGURAÇÃO E MODO (LOCAL VS ONLINE)
-   ========================================================================== */
 function getColorObj(id) {
   return BOAT_COLORS.find(c => c.id === id) || BOAT_COLORS[0];
 }
@@ -1639,9 +1602,6 @@ renderSetupSwatches();
   }
 })();
 
-/* ==========================================================================
-   CONEXÃO ONLINE VIA PEERJS (WEBRTC SEM SERVIDOR PRÓPRIO)
-   ========================================================================== */
 function showOnlineError(msg) {
   const el = document.getElementById('online-error-msg');
   el.textContent = msg;
@@ -1903,9 +1863,6 @@ function handleNetMessage(msg) {
   }
 }
 
-/* ==========================================================================
-   FLUXO DE POSICIONAMENTO SECRETO DOS BARCOS (LOCAL E ONLINE)
-   ========================================================================== */
 document.getElementById('btn-start-setup').onclick = () => {
   const n1 = document.getElementById('p1-name').value.trim();
   const n2 = document.getElementById('p2-name').value.trim();
@@ -2054,9 +2011,6 @@ function createCoordEl(text) {
   return div;
 }
 
-/* ==========================================================================
-   MOTOR DA PARTIDA E SINCRONIZAÇÃO DE TURNOS
-   ========================================================================== */
 function shuffleArray(arr) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -2256,9 +2210,6 @@ function executeAttackCell(boardOwnerNum, coord, shouldBroadcast) {
   openChallengeModal(coord, question);
 }
 
-/* ==========================================================================
-   MODAL DE DESAFIO DE MATEMÁTICA + CRONÔMETRO DINÂMICO (10s / 15s / 20s)
-   ========================================================================== */
 function openChallengeModal(coord, questionObj) {
   state.isPaused = true;
   state.activeChallenge = questionObj;
@@ -2364,9 +2315,6 @@ function applyChallengeResolution(isCorrect, shouldBroadcast) {
   renderBothBoards();
 }
 
-/* ==========================================================================
-   BOTÃO VOLTAR AO INÍCIO COM CONFIRMAÇÃO ESTILIZADA
-   ========================================================================== */
 function returnToSetupScreen() {
   clearInterval(state.timerInterval);
   clearInterval(state.challengeInterval);
@@ -2394,9 +2342,6 @@ document.getElementById('btn-confirm-exit').onclick = () => {
   returnToSetupScreen();
 };
 
-/* ==========================================================================
-   FIM DE JOGO E GERAÇÃO DE IMAGEM COMPROVANTE (CANVAS)
-   ========================================================================== */
 function finishGame(reasonType, sunkWinner = null, shouldBroadcast = true) {
   if (state.gameOver) return;
   state.gameOver = true;
