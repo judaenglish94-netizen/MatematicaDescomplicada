@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#020617">
+    <title>Modo Survival • Matemática Descomplicada</title>
+    <style>
+        /* =========================================================
+           VARIÁVEIS E RESET (IDENTIDADE VISUAL MATEMÁTICA DESCOMPLICADA)
+           ========================================================= */
+        :root {
+            --bg-dark: #020617;
+            --bg-card: #0f172a;
+            --bg-card-hover: #1e293b;
+            --border-subtle: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-emerald: #10b981;
+            --accent-cyan: #06b6d4;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --chalkboard-bg: #143d29;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            line-height: 1.4;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 540px;
+            min-height: 100vh;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =========================================================
+           CABEÇALHO E BOTÕES DE NAVEGAÇÃO
+           ========================================================= */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .btn-back {
+            background-color: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn-back:hover {
+            background-color: #334155;
+        }
+
+        .btn-back:active {
+            transform: scale(0.96);
+        }
+
+        .pill-badge {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        /* =========================================================
+           PAINEL DE PERFIL / CARREIRA E RECORDES
+           ========================================================= */
+        .panel-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 1px solid #334155;
+            border-radius: 24px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+        }
+
+        .survival-hero {
+            text-align: center;
+            padding-bottom: 6px;
+        }
+
+        .survival-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(244, 63, 94, 0.18);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            color: #fb7185;
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .survival-title {
+            font-size: 1.55rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #fb7185, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .survival-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #cbd5e1;
+        }
+
+        .name-input {
+            width: 100%;
+            background-color: #020617;
+            border: 2px solid #334155;
+            border-radius: 14px;
+            padding: 14px 16px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffffff;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .name-input:focus {
+            border-color: #34d399;
+        }
+
+        .error-inline {
+            font-size: 0.8rem;
+            color: #fb7185;
+            font-weight: 700;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #f43f5e, #f59e0b);
+            color: #020617;
+            border: none;
+            border-radius: 16px;
+            padding: 15px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 6px 18px rgba(244, 63, 94, 0.3);
+            transition: transform 0.12s ease;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-emerald-full {
+            background: linear-gradient(90deg, #10b981, #06b6d4);
+            color: #020617;
+            border: none;
+            border-radius: 16px;
+            padding: 15px;
+            font-size: 1.02rem;
+            font-weight: 900;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.12s ease;
+        }
+
+        .btn-emerald-full:active {
+            transform: scale(0.97);
+        }
+
+        /* Lista de Carreiras / Recordes Salvos */
+        .records-section {
+            margin-top: 4px;
+            border-top: 1px solid #334155;
+            padding-top: 14px;
+        }
+
+        .records-title {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #fde047;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .records-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        .record-item {
+            background-color: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .record-item:hover {
+            border-color: #34d399;
+            background-color: #0b132b;
+        }
+
+        .record-rank {
+            font-weight: 900;
+            font-size: 0.9rem;
+            color: #fbbf24;
+            min-width: 26px;
+        }
+
+        .record-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .record-name {
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: #f8fafc;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .record-sub {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        .record-score {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #34d399;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        /* =========================================================
+           TELA DE JOGO SURVIVAL (QUADRO VERDE + BARRA DE 10s)
+           ========================================================= */
+        .game-hud {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .hud-player {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #e2e8f0;
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 6px 12px;
+            border-radius: 12px;
+            max-width: 150px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hud-level {
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: #fde047;
+            background: rgba(253, 224, 71, 0.12);
+            border: 1px solid rgba(253, 224, 71, 0.35);
+            padding: 6px 12px;
+            border-radius: 12px;
+        }
+
+        .timer-bar-wrap {
+            width: 100%;
+            height: 14px;
+            background-color: #1e293b;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .timer-bar-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #10b981, #22d3ee);
+            transition: width 0.08s linear, background-color 0.2s ease;
+        }
+
+        .timer-bar-fill.warning {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+        }
+
+        .timer-bar-fill.danger {
+            background: linear-gradient(90deg, #e11d48, #f43f5e);
+        }
+
+        .chalkboard {
+            background-color: var(--chalkboard-bg);
+            background-image: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.28) 100%);
+            border: 5px solid #475569;
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45), 0 12px 24px -8px rgba(0, 0, 0, 0.6);
+            border-radius: 24px;
+            padding: 22px 16px;
+            min-height: 220px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .timer-digital {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            font-family: monospace;
+            font-size: 1rem;
+            font-weight: 900;
+            color: #a7f3d0;
+            background: rgba(2, 6, 23, 0.45);
+            padding: 4px 10px;
+            border-radius: 10px;
+        }
+
+        .timer-digital.danger {
+            color: #fda4af;
+            animation: pulseFast 0.45s infinite alternate;
+        }
+
+        .best-in-game {
+            position: absolute;
+            top: 12px;
+            left: 14px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #fde047;
+            background: rgba(2, 6, 23, 0.45);
+            padding: 4px 10px;
+            border-radius: 10px;
+        }
+
+        .survival-equation {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 2.9rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-align: center;
+            margin: 14px 0 16px 0;
+            letter-spacing: 0.04em;
+        }
+
+        .survival-op {
+            color: #fde047;
+            margin: 0 8px;
+        }
+
+        .answer-box {
+            min-width: 140px;
+            min-height: 54px;
+            padding: 4px 16px;
+            border-bottom: 4px solid #ffffff;
+            background-color: rgba(2, 6, 23, 0.3);
+            border-radius: 12px 12px 4px 4px;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: 900;
+            font-size: 2.4rem;
+            color: #fde047;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0.08em;
+        }
+
+        .placeholder-q {
+            opacity: 0.35;
+        }
+
+        /* Teclado Numérico Próprio */
+        .numpad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+
+        .num-btn {
+            background-color: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 14px 0;
+            font-size: 1.35rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background-color 0.1s ease, transform 0.1s ease;
+            user-select: none;
+        }
+
+        .num-btn:active {
+            transform: scale(0.95);
+            background-color: #334155;
+        }
+
+        .num-btn-clear {
+            background-color: #334155;
+            color: #fca5a5;
+            font-size: 1rem;
+        }
+
+        .num-btn-back {
+            background-color: #334155;
+            color: #fde047;
+            font-size: 1.15rem;
+        }
+
+        .num-btn-confirm {
+            grid-column: span 3;
+            background: linear-gradient(90deg, #10b981, #06b6d4);
+            color: #020617;
+            border: none;
+            font-size: 1.1rem;
+            padding: 15px 0;
+            letter-spacing: 0.03em;
+        }
+
+        /* =========================================================
+           TELA DE FIM DE JOGO (GAME OVER / VITÓRIA 1000)
+           ========================================================= */
+        .gameover-box {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .gameover-icon {
+            font-size: 3rem;
+            margin-bottom: 6px;
+        }
+
+        .gameover-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #fb7185;
+        }
+
+        .gameover-title.victory {
+            color: #34d399;
+        }
+
+        .gameover-reason {
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            margin-top: 6px;
+            line-height: 1.45;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .stat-card {
+            background-color: #020617;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .stat-val {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-top: 2px;
+        }
+
+        .new-record-banner {
+            background: rgba(253, 224, 71, 0.16);
+            border: 1px solid #fde047;
+            color: #fde047;
+            font-size: 0.85rem;
+            font-weight: 800;
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        @keyframes pulseFast {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        @keyframes flashGreen {
+            0% { border-color: #34d399; box-shadow: inset 0 0 35px rgba(16, 185, 129, 0.55); }
+            100% { border-color: #475569; }
+        }
+
+        .flash-hit {
+            animation: flashGreen 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- =====================================================
+             TELA 1: SELEÇÃO DE NOME / CARREIRA E RECORDES
+             ===================================================== -->
+        <div id="setup-screen">
+            <div class="top-bar">
+                <a href="./index.html" class="btn-back" onclick="return goHomePage(event)">← Página Inicial</a>
+                <span class="pill-badge" style="color: #fb7185; border-color: rgba(244, 63, 94, 0.4);">1.000 Níveis</span>
+            </div>
+
+            <div class="panel-card">
+                <div class="survival-hero">
+                    <div class="survival-badge">🔥 Desafio Contra o Relógio</div>
+                    <h1 class="survival-title">Modo Survival</h1>
+                    <p class="survival-desc">
+                        Você tem <strong>10 segundos</strong> por conta! Acerte para avançar pelos 1.000 níveis nas 4 operações. Um erro ou tempo esgotado encerra a partida.
+                    </p>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="player-name-input">Digite seu nome (ou escolha uma carreira abaixo):</label>
+                    <input
+                        type="text"
+                        id="player-name-input"
+                        class="name-input"
+                        placeholder="Ex: Lucas, Maria, Campeão..."
+                        maxlength="22"
+                        autocomplete="off"
+                    >
+                    <div id="name-error" class="error-inline hidden">Por favor, digite um nome antes de começar!</div>
+                </div>
+
+                <button class="btn-primary" onclick="startSurvivalFromInput()">INICIAR SOBREVIVÊNCIA ▶</button>
+
+                <!-- Carreiras / Recordes Salvos -->
+                <div class="records-section">
+                    <div class="records-title">
+                        <span>🏆 Carreiras & Recordes</span>
+                        <span style="font-size: 0.72rem; color: #94a3b8; font-weight: 600;">Toque para jogar com o nome</span>
+                    </div>
+                    <div id="records-list" class="records-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             TELA 2: ARENA DE JOGO (10 SEGUNDOS POR CONTA)
+             ===================================================== -->
+        <div id="play-screen" class="hidden" style="display: flex; flex-direction: column; flex: 1;">
+            <div class="game-hud">
+                <button class="btn-back" onclick="abortToSetup()">✕ Sair</button>
+                <div class="hud-player" id="hud-player-name">Jogador</div>
+                <div class="hud-level" id="hud-level-badge">Nível 1 / 1000</div>
+            </div>
+
+            <div class="timer-bar-wrap">
+                <div id="timer-bar-fill" class="timer-bar-fill"></div>
+            </div>
+
+            <div id="chalkboard" class="chalkboard">
+                <div class="best-in-game" id="hud-best-badge">Recorde: Nível 1</div>
+                <div class="timer-digital" id="timer-digital">10.0s</div>
+
+                <div id="equation-display" class="survival-equation">1 <span class="survival-op">+</span> 1</div>
+                <div id="answer-display" class="answer-box"><span class="placeholder-q">?</span></div>
+            </div>
+
+            <!-- Teclado Numérico Próprio -->
+            <div class="numpad">
+                <button class="num-btn" onclick="pressDigit('1')">1</button>
+                <button class="num-btn" onclick="pressDigit('2')">2</button>
+                <button class="num-btn" onclick="pressDigit('3')">3</button>
+                <button class="num-btn" onclick="pressDigit('4')">4</button>
+                <button class="num-btn" onclick="pressDigit('5')">5</button>
+                <button class="num-btn" onclick="pressDigit('6')">6</button>
+                <button class="num-btn" onclick="pressDigit('7')">7</button>
+                <button class="num-btn" onclick="pressDigit('8')">8</button>
+                <button class="num-btn" onclick="pressDigit('9')">9</button>
+                <button class="num-btn num-btn-clear" onclick="clearInput()">Limpar</button>
+                <button class="num-btn" onclick="pressDigit('0')">0</button>
+                <button class="num-btn num-btn-back" onclick="backspaceInput()">⌫</button>
+                <button class="num-btn num-btn-confirm" onclick="submitAnswer()">CONFIRMAR ✓</button>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             TELA 3: FIM DE PARTIDA (RESUMO, CONTINUAR OU NOVO NOME)
+             ===================================================== -->
+        <div id="gameover-screen" class="hidden">
+            <div class="top-bar">
+                <a href="./index.html" class="btn-back" onclick="return goHomePage(event)">← Página Inicial</a>
+                <span class="pill-badge" id="go-player-badge">Jogador</span>
+            </div>
+
+            <div class="panel-card">
+                <div class="gameover-box">
+                    <div class="gameover-icon" id="go-icon">💥</div>
+                    <h2 class="gameover-title" id="go-title">Fim de Jogo!</h2>
+                    <p class="gameover-reason" id="go-reason">Você parou no Nível 1.</p>
+                </div>
+
+                <div id="go-new-record" class="new-record-banner hidden">
+                    🎉 NOVO RECORDE PESSOAL PARA ESTA CARREIRA!
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Parou no Nível</div>
+                        <div class="stat-val" id="go-level-reached" style="color: #fb7185;">1</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Recorde de <span id="go-career-name">Jogador</span></div>
+                        <div class="stat-val" id="go-career-best" style="color: #34d399;">1</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <button class="btn-primary" id="btn-retry-same">Jogar Novamente com Este Nome ▶</button>
+                    <button class="btn-emerald-full" onclick="returnToNameSelection()">Trocar Nome / Nova Carreira</button>
+                    <a href="./index.html" class="btn-back" style="width: 100%; justify-content: center; padding: 13px;" onclick="return goHomePage(event)">← Voltar para a Página Inicial</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           PERSISTÊNCIA DE CARREIRAS E RECORDES (LOCALSTORAGE)
+           ========================================================= */
+        const SURVIVAL_STORAGE_KEY = 'mat_descomplicada_survival_v1';
+
+        let survivalData = {
+            lastPlayer: '',
+            careers: {} // { "Lucas": { name: "Lucas", bestLevel: 18, runs: 4, lastPlayed: "..." } }
+        };
+
+        let game = {
+            active: false,
+            playerName: '',
+            level: 1,
+            maxLevels: 1000,
+            userInput: '',
+            correctAnswer: 0,
+            questionText: '',
+            timeLeftMs: 10000,
+            totalTimeMs: 10000,
+            lastTick: 0,
+            timerFrame: null
+        };
+
+        function loadSurvivalData() {
+            try {
+                const raw = localStorage.getItem(SURVIVAL_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    survivalData.lastPlayer = parsed.lastPlayer || '';
+                    survivalData.careers = parsed.careers || {};
+                }
+            } catch (e) {
+                console.warn('Erro ao carregar dados do Survival.');
+            }
+
+            const inputEl = document.getElementById('player-name-input');
+            if (survivalData.lastPlayer && inputEl) {
+                inputEl.value = survivalData.lastPlayer;
+            }
+            renderRecordsList();
+        }
+
+        function saveSurvivalData() {
+            try {
+                localStorage.setItem(SURVIVAL_STORAGE_KEY, JSON.stringify(survivalData));
+            } catch (e) {
+                console.warn('Erro ao salvar dados do Survival.');
+            }
+        }
+
+        function getCareerKey(name) {
+            return name.trim().toLowerCase();
+        }
+
+        function getOrCreateCareer(displayName) {
+            const clean = displayName.trim();
+            const key = getCareerKey(clean);
+            if (!survivalData.careers[key]) {
+                survivalData.careers[key] = {
+                    name: clean,
+                    bestLevel: 1,
+                    runs: 0
+                };
+            } else {
+                survivalData.careers[key].name = clean;
+            }
+            return survivalData.careers[key];
+        }
+
+        function renderRecordsList() {
+            const listEl = document.getElementById('records-list');
+            const allCareers = Object.values(survivalData.careers).sort((a, b) => b.bestLevel - a.bestLevel);
+
+            if (allCareers.length === 0) {
+                listEl.innerHTML = `
+                    <div style="text-align: center; font-size: 0.82rem; color: #64748b; padding: 14px;">
+                        Nenhuma carreira registrada ainda. Digite seu nome acima para inaugurar o placar!
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = allCareers.map((c, idx) => {
+                const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
+                return `
+                    <div class="record-item" onclick="selectCareerAndStart('${c.name.replace(/'/g, "\\'")}')">
+                        <div class="record-rank">${medal}</div>
+                        <div class="record-info">
+                            <div class="record-name">${c.name}</div>
+                            <div class="record-sub">${c.runs} ${c.runs === 1 ? 'partida jogada' : 'partidas jogadas'}</div>
+                        </div>
+                        <div class="record-score">Recorde: Nível ${c.bestLevel}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================
+           NAVEGAÇÃO ENTRE TELAS E PÁGINA INICIAL
+           ========================================================= */
+        function goHomePage(event) {
+            stopTimer();
+            // Se estiver aberto dentro do iframe do index.html, aciona o menu principal do pai
+            if (window.parent && window.parent !== window && typeof window.parent.goToMenu === 'function') {
+                event.preventDefault();
+                window.parent.goToMenu();
+                return false;
+            }
+            return true;
+        }
+
+        function startSurvivalFromInput() {
+            const inputEl = document.getElementById('player-name-input');
+            const errEl = document.getElementById('name-error');
+            const name = inputEl.value.trim();
+
+            if (!name) {
+                errEl.classList.remove('hidden');
+                inputEl.focus();
+                return;
+            }
+            errEl.classList.add('hidden');
+            startSurvivalGame(name);
+        }
+
+        function selectCareerAndStart(name) {
+            document.getElementById('player-name-input').value = name;
+            document.getElementById('name-error').classList.add('hidden');
+            startSurvivalGame(name);
+        }
+
+        function returnToNameSelection() {
+            stopTimer();
+            document.getElementById('gameover-screen').classList.add('hidden');
+            document.getElementById('play-screen').classList.add('hidden');
+            document.getElementById('setup-screen').classList.remove('hidden');
+
+            const inputEl = document.getElementById('player-name-input');
+            inputEl.value = '';
+            inputEl.focus();
+            renderRecordsList();
+        }
+
+        function abortToSetup() {
+            stopTimer();
+            game.active = false;
+            document.getElementById('play-screen').classList.add('hidden');
+            document.getElementById('gameover-screen').classList.add('hidden');
+            document.getElementById('setup-screen').classList.remove('hidden');
+            renderRecordsList();
+        }
+
+        /* =========================================================
+           GERADOR PROGRESSIVO DOS 1.000 NÍVEIS (4 OPERAÇÕES)
+           ========================================================= */
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function generateSurvivalQuestion(level) {
+            // Nível 1 começa sempre com o clássico 1 + 1
+            if (level === 1) {
+                return { a: 1, b: 1, op: '+', ans: 2 };
+            }
+
+            // Define operações disponíveis conforme o avanço nos 1.000 níveis
+            let ops = ['+'];
+            if (level >= 4 && level <= 10) ops = ['+', '−'];
+            else if (level >= 11 && level <= 25) ops = ['+', '−', '×'];
+            else if (level > 25) ops = ['+', '−', '×', '÷'];
+
+            const op = ops[randInt(0, ops.length - 1)];
+
+            // Fator de escala suave de 1 a 1000
+            if (op === '+') {
+                let maxVal = 9;
+                if (level <= 10) maxVal = 9;
+                else if (level <= 50) maxVal = 25;
+                else if (level <= 150) maxVal = 60;
+                else if (level <= 350) maxVal = 150;
+                else if (level <= 650) maxVal = 400;
+                else maxVal = 999;
+
+                const minVal = level <= 15 ? 1 : Math.floor(maxVal * 0.15);
+                const a = randInt(minVal, maxVal);
+                const b = randInt(minVal, maxVal);
+                return { a, b, op: '+', ans: a + b };
+            }
+
+            if (op === '−') {
+                let maxVal = 12;
+                if (level <= 20) maxVal = 15;
+                else if (level <= 80) maxVal = 45;
+                else if (level <= 250) maxVal = 120;
+                else if (level <= 550) maxVal = 350;
+                else maxVal = 950;
+
+                let a = randInt(2, maxVal);
+                let b = randInt(1, a); // Garante resultado >= 0 para agilidade mental em 10s
+                return { a, b, op: '−', ans: a - b };
+            }
+
+            if (op === '×') {
+                let maxA = 5, maxB = 5;
+                if (level <= 40) { maxA = 6; maxB = 6; }
+                else if (level <= 120) { maxA = 9; maxB = 9; }
+                else if (level <= 300) { maxA = 12; maxB = 10; }
+                else if (level <= 600) { maxA = 15; maxB = 12; }
+                else { maxA = 25; maxB = 15; }
+
+                const a = randInt(2, maxA);
+                const b = randInt(2, maxB);
+                return { a, b, op: '×', ans: a * b };
+            }
+
+            // Divisão exata (÷)
+            let maxDivisor = 4, maxQuotient = 5;
+            if (level <= 60) { maxDivisor = 5; maxQuotient = 6; }
+            else if (level <= 180) { maxDivisor = 8; maxQuotient = 9; }
+            else if (level <= 450) { maxDivisor = 10; maxQuotient = 12; }
+            else if (level <= 750) { maxDivisor = 12; maxQuotient = 15; }
+            else { maxDivisor = 15; maxQuotient = 25; }
+
+            const divisor = randInt(2, maxDivisor);
+            const quotient = randInt(2, maxQuotient);
+            return { a: divisor * quotient, b: divisor, op: '÷', ans: quotient };
+        }
+
+        /* =========================================================
+           FLUXO DA PARTIDA E CRONÔMETRO DE 10 SEGUNDOS
+           ========================================================= */
+        function startSurvivalGame(playerName) {
+            const career = getOrCreateCareer(playerName);
+            survivalData.lastPlayer = career.name;
+            saveSurvivalData();
+
+            game.active = true;
+            game.playerName = career.name;
+            game.level = 1;
+            game.userInput = '';
+
+            document.getElementById('setup-screen').classList.add('hidden');
+            document.getElementById('gameover-screen').classList.add('hidden');
+            document.getElementById('play-screen').classList.remove('hidden');
+
+            document.getElementById('hud-player-name').textContent = career.name;
+            document.getElementById('hud-best-badge').textContent = `Recorde: Nível ${career.bestLevel}`;
+
+            loadNextSurvivalLevel();
+        }
+
+        function loadNextSurvivalLevel() {
+            const q = generateSurvivalQuestion(game.level);
+            game.correctAnswer = q.ans;
+            game.questionText = `${q.a} ${q.op} ${q.b}`;
+            game.userInput = '';
+
+            document.getElementById('hud-level-badge').textContent = `Nível ${game.level} / ${game.maxLevels}`;
+            document.getElementById('equation-display').innerHTML = `${q.a}<span class="survival-op">${q.op}</span>${q.b}`;
+            updateAnswerUI();
+
+            startTenSecondTimer();
+        }
+
+        function startTenSecondTimer() {
+            stopTimer();
+            game.timeLeftMs = 10000;
+            game.lastTick = performance.now();
+            updateTimerVisuals();
+
+            function tick(now) {
+                if (!game.active) return;
+                const delta = now - game.lastTick;
+                game.lastTick = now;
+                game.timeLeftMs -= delta;
+
+                if (game.timeLeftMs <= 0) {
+                    game.timeLeftMs = 0;
+                    updateTimerVisuals();
+                    endSurvivalGame('timeout');
+                    return;
+                }
+
+                updateTimerVisuals();
+                game.timerFrame = requestAnimationFrame(tick);
+            }
+
+            game.timerFrame = requestAnimationFrame(tick);
+        }
+
+        function stopTimer() {
+            if (game.timerFrame) {
+                cancelAnimationFrame(game.timerFrame);
+                game.timerFrame = null;
+            }
+        }
+
+        function updateTimerVisuals() {
+            const pct = Math.max(0, (game.timeLeftMs / game.totalTimeMs) * 100);
+            const sec = (game.timeLeftMs / 1000).toFixed(1);
+
+            const bar = document.getElementById('timer-bar-fill');
+            const dig = document.getElementById('timer-digital');
+
+            bar.style.width = `${pct}%`;
+            dig.textContent = `${sec}s`;
+
+            bar.classList.remove('warning', 'danger');
+            dig.classList.remove('danger');
+
+            if (game.timeLeftMs <= 3000) {
+                bar.classList.add('danger');
+                dig.classList.add('danger');
+            } else if (game.timeLeftMs <= 5500) {
+                bar.classList.add('warning');
+            }
+        }
+
+        /* =========================================================
+           CONTROLE DO TECLADO NUMÉRICO E RESPOSTA
+           ========================================================= */
+        function pressDigit(d) {
+            if (!game.active) return;
+            if (game.userInput.length >= 6) return;
+            game.userInput += d;
+            updateAnswerUI();
+        }
+
+        function clearInput() {
+            if (!game.active) return;
+            game.userInput = '';
+            updateAnswerUI();
+        }
+
+        function backspaceInput() {
+            if (!game.active) return;
+            game.userInput = game.userInput.slice(0, -1);
+            updateAnswerUI();
+        }
+
+        function updateAnswerUI() {
+            const el = document.getElementById('answer-display');
+            if (!el) return;
+            if (game.userInput === '') {
+                el.innerHTML = '<span class="placeholder-q">?</span>';
+            } else {
+                el.textContent = game.userInput;
+            }
+        }
+
+        function submitAnswer() {
+            if (!game.active || game.userInput === '') return;
+            const userVal = parseInt(game.userInput, 10);
+
+            if (userVal === game.correctAnswer) {
+                // Acertou! Avança de nível e reseta os 10 segundos
+                const board = document.getElementById('chalkboard');
+                board.classList.remove('flash-hit');
+                void board.offsetWidth;
+                board.classList.add('flash-hit');
+
+                if (game.level >= game.maxLevels) {
+                    endSurvivalGame('victory');
+                    return;
+                }
+
+                game.level++;
+                loadNextSurvivalLevel();
+            } else {
+                // Errou! Encerra o jogo imediatamente
+                endSurvivalGame('wrong', userVal);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!game.active) return;
+            if (e.key >= '0' && e.key <= '9') {
+                pressDigit(e.key);
+            } else if (e.key === 'Backspace') {
+                backspaceInput();
+            } else if (e.key === 'Enter') {
+                submitAnswer();
+            } else if (e.key === 'Escape') {
+                clearInput();
+            }
+        });
+
+        /* =========================================================
+           ENCERRAMENTO DA PARTIDA E ATUALIZAÇÃO DE RECORDE
+           ========================================================= */
+        function endSurvivalGame(reasonType, wrongValue = null) {
+            stopTimer();
+            game.active = false;
+
+            const career = getOrCreateCareer(game.playerName);
+            career.runs++;
+
+            const stoppedLevel = game.level;
+            let isNewRecord = false;
+            if (stoppedLevel > career.bestLevel) {
+                career.bestLevel = stoppedLevel;
+                isNewRecord = true;
+            }
+            saveSurvivalData();
+
+            document.getElementById('play-screen').classList.add('hidden');
+            document.getElementById('gameover-screen').classList.remove('hidden');
+
+            document.getElementById('go-player-badge').textContent = career.name;
+            document.getElementById('go-level-reached').textContent = stoppedLevel;
+            document.getElementById('go-career-name').textContent = career.name;
+            document.getElementById('go-career-best').textContent = career.bestLevel;
+
+            const recordBanner = document.getElementById('go-new-record');
+            recordBanner.classList.toggle('hidden', !isNewRecord);
+
+            const iconEl = document.getElementById('go-icon');
+            const titleEl = document.getElementById('go-title');
+            const reasonEl = document.getElementById('go-reason');
+
+            if (reasonType === 'victory') {
+                iconEl.textContent = '👑';
+                titleEl.textContent = 'LENDA ABSOLUTA! 1.000 NÍVEIS!';
+                titleEl.classList.add('victory');
+                reasonEl.innerHTML = `Inacreditável, <strong>${career.name}</strong>! Você zerou todos os <strong>1.000 níveis</strong> do Modo Survival!`;
+            } else if (reasonType === 'timeout') {
+                iconEl.textContent = '⏱️';
+                titleEl.textContent = 'Tempo Esgotado!';
+                titleEl.classList.remove('victory');
+                reasonEl.innerHTML = `Os 10 segundos acabaram no <strong>Nível ${stoppedLevel}</strong>.<br>A conta era <strong>${game.questionText} = ${game.correctAnswer}</strong>.`;
+            } else {
+                iconEl.textContent = '💥';
+                titleEl.textContent = 'Fim de Jogo!';
+                titleEl.classList.remove('victory');
+                reasonEl.innerHTML = `Você parou no <strong>Nível ${stoppedLevel}</strong>.<br>Você digitou <strong>${wrongValue}</strong>, mas <strong>${game.questionText} = ${game.correctAnswer}</strong>.`;
+            }
+
+            const retryBtn = document.getElementById('btn-retry-same');
+            retryBtn.textContent = `Continuar como ${career.name} ▶`;
+            retryBtn.onclick = () => startSurvivalGame(career.name);
+        }
+
+        window.onload = loadSurvivalData;
+    </script>
+</body>
+</html>
